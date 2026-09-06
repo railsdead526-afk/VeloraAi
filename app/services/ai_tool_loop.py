@@ -177,7 +177,11 @@ def generate_ai_reply_with_tools(
                 model=model,
             )
 
-        api_messages.append(message)
+        api_messages.append({
+            "role": "assistant",
+            "content": content or "",
+            "tool_calls": tool_calls,
+        })
         for tool_call in tool_calls:
             function = tool_call.get("function") or {}
             name = function.get("name")
@@ -278,7 +282,11 @@ async def generate_ai_reply_with_tools_async(
                     model=model,
                 )
 
-            api_messages.append(message)
+            api_messages.append({
+                "role": "assistant",
+                "content": content or "",
+                "tool_calls": tool_calls,
+            })
             for tool_call in tool_calls:
                 function = tool_call.get("function") or {}
                 name = function.get("name")
