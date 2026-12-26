@@ -2,8 +2,10 @@ from app.tools.base import ToolDefinition
 from app.tools.supabase_tools import supabase_execute_sql, supabase_query_sql
 
 
-READ_SQL_PLANS = frozenset({"pro", "max", "admin"})
-WRITE_SQL_PLANS = frozenset({"max", "admin"})
+# Supabase SQL tools run against the server owner's project with server
+# credentials, so both read and write SQL are admin-only until per-user
+# credential support exists.
+SQL_PLANS = frozenset({"admin"})
 SQL_PARAMETERS = {
     "type": "object",
     "properties": {
@@ -21,7 +23,7 @@ def harden_supabase_sql_registry(registry) -> None:
             name="supabase_execute_sql",
             description="Execute SQL against Supabase Postgres with write capability.",
             handler=supabase_execute_sql,
-            allowed_plans=WRITE_SQL_PLANS,
+            allowed_plans=SQL_PLANS,
             parameters=SQL_PARAMETERS,
             requires_confirmation=True,
             timeout_seconds=30,
@@ -33,7 +35,7 @@ def harden_supabase_sql_registry(registry) -> None:
             name="supabase_query_sql",
             description="Run a single read-only SQL statement against Supabase Postgres.",
             handler=supabase_query_sql,
-            allowed_plans=READ_SQL_PLANS,
+            allowed_plans=SQL_PLANS,
             parameters=SQL_PARAMETERS,
             requires_confirmation=True,
             timeout_seconds=30,
