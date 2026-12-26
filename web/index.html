@@ -43,7 +43,7 @@ h1.display{font-size:37px;line-height:1.08;letter-spacing:-.035em;font-weight:70
 .btn-light:hover{border-color:#D8D5CB}
 .btn[disabled]{opacity:.65;cursor:wait}
 .stack{display:flex;flex-direction:column;gap:12px}
-.g-mark{font-weight:800;font-size:17px;line-height:1}
+.g-logo{width:18px;height:18px;flex:none}
 .divider{display:flex;align-items:center;gap:14px;color:var(--secondary);font-size:12.5px;margin:18px 0}
 .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--border)}
 .legal{color:var(--secondary);font-size:11.5px;text-align:center;margin:16px 8px 0;line-height:1.5}
@@ -388,6 +388,7 @@ h1.display{font-size:37px;line-height:1.08;letter-spacing:-.035em;font-weight:70
 .benefits li{display:flex;gap:10px;font-size:13.8px;align-items:flex-start}
 .benefits .tick{width:19px;height:19px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
 .benefits .tick svg{width:10.5px;height:10.5px}
+.plan-card+.plan-card{margin-top:14px}
 .free-card{margin-top:14px;background:transparent;border:1px solid var(--border);border-radius:26px;padding:19px 20px;display:flex;align-items:center;gap:14px}
 .free-card h3{margin:0;font-size:15.5px}
 .free-card p{margin:2px 0 0;color:var(--secondary);font-size:12.5px}
@@ -524,7 +525,7 @@ h1.display{font-size:37px;line-height:1.08;letter-spacing:-.035em;font-weight:70
             <h1 class="display">Bekerja lebih jernih dengan Velora AI</h1>
             <p class="lede">Asisten AI untuk menulis, berpikir, dan menyelesaikan pekerjaan — dengan tenang dan terarah.</p>
             <div class="stack">
-              <button class="btn btn-dark" id="btn-google"><span class="g-mark">G</span><span>Lanjutkan dengan Google</span><span class="pill-tag soft">Segera hadir</span></button>
+              <button class="btn btn-dark" id="btn-google"><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg><span>Lanjutkan dengan Google</span><span class="pill-tag soft">Segera hadir</span></button>
               <button class="btn btn-dark" id="btn-apple"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.35-1.97-3.44-2.24-4.18-2.27-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.5.96 1.39 2.1 2.94 3.6 2.88 1.45-.06 2-.93 3.74-.93s2.24.93 3.77.9c1.56-.02 2.55-1.41 3.5-2.8 1.1-1.61 1.55-3.17 1.58-3.25-.04-.02-3.03-1.16-3.07-4.6ZM14.16 4.06c.8-.97 1.34-2.32 1.19-3.66-1.15.05-2.55.77-3.38 1.74-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.63Z"/></svg><span>Lanjutkan dengan Apple</span><span class="pill-tag soft">Segera hadir</span></button>
             </div>
             <div class="divider">atau</div>
@@ -622,16 +623,30 @@ h1.display{font-size:37px;line-height:1.08;letter-spacing:-.035em;font-weight:70
                 <button class="price-opt" id="price-yearly">
                   <span class="save">Segera</span>
                   <span class="p-label" data-ic="bolt">Tahunan</span>
-                  <span class="p-price" id="price-yearly-amount" style="display:block">—<small> /thn</small></span>
-                  <span class="p-note">Belum didukung backend</span>
+                  <span class="p-price" id="price-yearly-amount" style="display:block">Rp399rb<small> /thn</small></span>
+                  <span class="p-note">Info saja — belum bisa dibeli</span>
                 </button>
               </div>
               <p style="font-size:13px;font-weight:600;margin:0 0 13px">Semua di paket Gratis, plus</p>
               <ul class="benefits" id="benefits"></ul>
               <button class="btn btn-dark" id="btn-get-pro">Ambil paket Pro</button>
             </div>
+            <div class="plan-card">
+              <h2>Max</h2>
+              <p class="plan-desc">Untuk pemakaian berat dan pekerjaan kompleks setiap hari.</p>
+              <div class="price-row">
+                <div class="price-opt selected">
+                  <span class="p-label" data-ic="bolt">Bulanan</span>
+                  <span class="p-price" id="price-max-amount" style="display:block">Rp149.000<small> /bln</small></span>
+                  <span class="p-note">Ditagih tiap bulan · Tahunan Rp1.199.000 (info saja, belum bisa dibeli)</span>
+                </div>
+              </div>
+              <p style="font-size:13px;font-weight:600;margin:0 0 13px">Semua di paket Pro, plus</p>
+              <ul class="benefits" id="benefits-max"></ul>
+              <button class="btn btn-dark" id="btn-get-max">Ambil paket Max</button>
+            </div>
             <div class="free-card">
-              <div><h3>Gratis</h3><p>Model Velora AI Cepat, percakapan dasar, dan alat AI inti.</p></div>
+              <div><h3>Gratis</h3><p>20 permintaan/hari, 100/bulan, 100rb token/bulan. Model Velora AI Cepat dan alat AI inti.</p></div>
               <div class="free-price">Rp0<span>selamanya</span></div>
             </div>
             <p class="pay-note" id="pricing-note">Harga mengikuti konfigurasi server. Periode tahunan belum didukung backend.</p>
@@ -2873,7 +2888,7 @@ function wireCodeCopy(root){
 /* ============ Mesin jawaban lokal (berbasis aturan) ============ */
 /* ============ Pricing & pembayaran ============ */
 var BENEFITS=[
-  'Kirim jauh lebih banyak pesan dengan Velora AI Pro',
+  '200 permintaan/hari, 1.000/bulan, 1 juta token/bulan',
   'Akses semua model, termasuk Velora AI Dalam',
   'Percakapan dan proyek terorganisasi tanpa batas',
   'Aktifkan pemikiran mendalam untuk pekerjaan kompleks',
@@ -2882,24 +2897,39 @@ var BENEFITS=[
 $('benefits').innerHTML=BENEFITS.map(function(b){
   return '<li><span class="tick">'+icon('check')+'</span><span>'+b+'</span></li>';
 }).join('');
+var BENEFITS_MAX=[
+  '1.000 permintaan/hari, 10.000/bulan, 5 juta token/bulan',
+  'Kuota lima kali paket Pro untuk pemakaian berat',
+  'Semua model dan pemikiran mendalam tanpa cepat kehabisan kuota',
+  'Prioritas tertinggi saat jam sibuk'
+];
+$('benefits-max').innerHTML=BENEFITS_MAX.map(function(b){
+  return '<li><span class="tick">'+icon('check')+'</span><span>'+b+'</span></li>';
+}).join('');
 function formatIDR(amount){
   return 'Rp'+Number(amount||0).toLocaleString('id-ID');
 }
+var DEFAULT_PRICES={pro:49000, max:149000};
+function planPrice(cfg, plan){
+  var v=cfg?cfg[plan+'_price_idr']:0;
+  return v?Number(v):DEFAULT_PRICES[plan];
+}
 function syncPricing(){
-  /* Backend hanya mendukung satu harga paket Pro (tanpa periode tahunan). */
+  /* Harga dibaca dari konfigurasi server; bila belum diatur (0), tampilkan
+     harga bawaan Pro Rp49.000 / Max Rp149.000. Periode tahunan hanya info. */
   state.period='bulanan';
   $('seg-monthly').classList.add('on');
   $('seg-yearly').classList.remove('on');
   $('price-monthly').classList.add('selected');
   $('price-yearly').classList.remove('selected');
   var cfg=state.paymentConfig;
-  if(cfg){
-    $('price-monthly-amount').innerHTML=cfg.pro_price_idr
-      ? formatIDR(cfg.pro_price_idr)+'<small> /paket</small>'
-      : 'Belum diatur';
-  }
+  $('price-monthly-amount').innerHTML=formatIDR(planPrice(cfg,'pro'))+'<small> /bln</small>';
+  $('price-max-amount').innerHTML=formatIDR(planPrice(cfg,'max'))+'<small> /bln</small>';
   var role=state.user?state.user.role:'free';
   $('btn-get-pro').textContent=role==='free'?'Ambil paket Pro':'Paketmu saat ini: '+roleLabel(role);
+  $('btn-get-max').textContent=(role==='max'||role==='admin')
+    ? 'Paketmu saat ini: '+roleLabel(role)
+    : (role==='pro'?'Upgrade ke paket Max':'Ambil paket Max');
 }
 async function openPricing(){
   showScreen('pricing');
@@ -2920,9 +2950,16 @@ $('price-yearly').addEventListener('click', function(){ toast('Periode tahunan b
 $('btn-pricing-close').addEventListener('click', function(){ showScreen('chat'); });
 $('btn-get-pro').addEventListener('click', function(){
   if(state.user&&state.user.role!=='free'){ toast('Paketmu saat ini: '+roleLabel(state.user.role)+'.'); return; }
-  openPaymentSheet();
+  openPaymentSheet('pro');
 });
-async function openPaymentSheet(){
+$('btn-get-max').addEventListener('click', function(){
+  var role=state.user?state.user.role:'free';
+  if(role==='max'||role==='admin'){ toast('Paketmu saat ini: '+roleLabel(role)+'.'); return; }
+  openPaymentSheet('max');
+});
+async function openPaymentSheet(plan){
+  plan=(plan==='max')?'max':'pro';
+  var planName='Velora AI '+roleLabel(plan);
   openSheet('<h3>Pembayaran</h3><p class="sheet-sub">Memuat konfigurasi pembayaran dari server…</p>');
   var cfg;
   try{
@@ -2934,30 +2971,32 @@ async function openPaymentSheet(){
     var ok=$('pay-ok'); if(ok) ok.addEventListener('click', closeSheet);
     return;
   }
-  var total=formatIDR(cfg.pro_price_idr);
-  openSheet('<h3>Pembayaran</h3><p class="sheet-sub">Paket Velora AI Pro lewat '+
+  var cfgPrice=cfg[plan+'_price_idr'];
+  var total=formatIDR(planPrice(cfg,plan));
+  openSheet('<h3>Pembayaran</h3><p class="sheet-sub">Paket '+planName+' lewat '+
     (cfg.provider==='manual'?'pembayaran manual':'Midtrans')+'.</p>'
     +'<div class="pay-summary">'
-    +'<div class="row"><span>Paket</span><span>Velora AI Pro</span></div>'
+    +'<div class="row"><span>Paket</span><span>'+planName+'</span></div>'
     +'<div class="row total"><span>Total bayar</span><span>'+total+'</span></div></div>'
     +'<button class="btn btn-dark" id="btn-pay" style="margin-top:8px">Buat pembayaran '+total+'</button>'
-    +'<p class="pay-note">Backend belum menyediakan cek status pembayaran/langganan, jadi aktivasi Pro terlihat dari peran akunmu setelah pembayaran disetujui/terverifikasi.</p>');
+    +(cfgPrice?'':'<p class="pay-note">Harga di atas harga bawaan tampilan — server belum mengatur harga paket ini, jadi nominal pembayaran mengikuti konfigurasi server.</p>')
+    +'<p class="pay-note">Backend belum menyediakan cek status pembayaran/langganan, jadi aktivasi paket terlihat dari peran akunmu setelah pembayaran disetujui/terverifikasi.</p>');
   $('btn-pay').addEventListener('click', async function(){
     var btn=this; setBtnLoading(btn,'Membuat pembayaran…');
     try{
-      var pay=await apiFetch('/payments/create',{method:'POST',body:{plan:'pro'}});
+      var pay=await apiFetch('/payments/create',{method:'POST',body:{plan:plan}});
       if(pay.payment_provider==='manual'){
         openSheet('<h3>Selesaikan pembayaran</h3>'
           +'<p class="sheet-sub">Pesanan <b>'+esc(pay.order_id)+'</b> · '+formatIDR(pay.amount)+' · status '+esc(pay.status)+'.</p>'
           +'<p class="sheet-sub" style="white-space:pre-wrap">'+esc(pay.manual_instructions||'Ikuti instruksi transfer dari admin.')+'</p>'
           +(pay.expires_at?'<p class="sheet-sub">Berlaku sampai '+esc(new Date(pay.expires_at).toLocaleString('id-ID'))+'.</p>':'')
-          +'<p class="sheet-sub">Setelah transfer, admin menyetujui pembayaranmu dan paket Pro aktif otomatis. Status pembayaran belum bisa dicek dari aplikasi.</p>'
+          +'<p class="sheet-sub">Setelah transfer, admin menyetujui pembayaranmu dan paket '+planName+' aktif otomatis. Status pembayaran belum bisa dicek dari aplikasi.</p>'
           +'<div class="stack"><button class="btn btn-dark" id="btn-pay-check">Saya sudah transfer — cek paketku</button>'
           +'<button class="btn btn-light" id="btn-pay-close">Tutup</button></div>');
       }else{
         openSheet('<h3>Selesaikan pembayaran</h3>'
           +'<p class="sheet-sub">Pesanan <b>'+esc(pay.order_id)+'</b> · '+formatIDR(pay.amount)+' · status '+esc(pay.status)+'.</p>'
-          +'<p class="sheet-sub">Lanjutkan pembayaran di halaman Midtrans. Setelah terverifikasi, paket Pro aktif otomatis.</p>'
+          +'<p class="sheet-sub">Lanjutkan pembayaran di halaman Midtrans. Setelah terverifikasi, paket '+planName+' aktif otomatis.</p>'
           +'<div class="stack">'
           +(pay.redirect_url?'<button class="btn btn-dark" id="btn-pay-open">Buka halaman pembayaran</button>':'')
           +'<button class="btn btn-light" id="btn-pay-check">Cek paketku</button>'
