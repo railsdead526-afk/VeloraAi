@@ -1,9 +1,10 @@
 import logging
 import time
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
@@ -79,7 +80,9 @@ async def security_headers(request: Request, call_next):
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
     response.headers.setdefault("X-Frame-Options", "DENY")
     response.headers.setdefault("Referrer-Policy", "no-referrer")
-    response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+    # microphone=(self) so the Velora AI frontend served from this origin can
+    # use voice mode; camera/geolocation stay disabled everywhere.
+    response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(self), geolocation=()")
     if settings.is_production:
         response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
     return response
@@ -93,3 +96,13 @@ app.include_router(system.router, prefix="/api/v1")
 app.include_router(auth.router, prefix="/api/v1")
 app.include_router(rag.router, prefix="/api/v1")
 app.include_router(payments.router, prefix="/api/v1")
+
+# Frontend Velora AI: satu berkas HTML mandiri di web/index.html, disajikan
+# backend yang sama di "/" agar tidak perlu hosting frontend terpisah.
+# Endpoint API tetap di bawah /api/v1 dan tidak tertabrak route ini.
+FRONTEND_FILE = Path(__file__).resolve().parents[1] / "web" / "index.html"
+
+
+@app.get("/", include_in_schema=False)
+def frontend():
+    return FileResponse(FRONTEND_FILE, media_type="text/html")
