@@ -1,6 +1,19 @@
 # VeloraAi
 
-VeloraAi adalah backend AI API berbasis FastAPI untuk autentikasi pengguna, percakapan, AI chat, streaming response, dan pencatatan penggunaan AI.
+VeloraAi adalah backend AI API berbasis FastAPI untuk autentikasi pengguna, percakapan, AI chat, streaming response, dan pencatatan penggunaan AI, plus frontend Velora AI satu berkas HTML mandiri di `web/index.html` yang disajikan backend yang sama di path `/`.
+
+## Frontend
+
+Frontend baru Velora AI (login, chat, menu Chat/Proyek/Code/Artefak, mode suara, pricing) adalah satu berkas HTML mandiri di `web/index.html` — tidak ada build step Node/Next.js lagi. Jalankan backend lalu buka `http://localhost:8000/`, daftar akun pertama lewat tombol "Email pribadi atau kantor" → "Belum punya akun? Daftar", lalu masuk dan mulai chat. Membuka berkasnya langsung tanpa backend hanya menampilkan pesan bahwa backend tidak terjangkau (tidak ada mode simulasi).
+
+Yang sudah tersambung ke API backend (`/api/v1`, same-origin):
+
+- Daftar/masuk email + kata sandi, profil (`/auth/me`), dan keluar. Sesi memakai cookie httpOnly + header CSRF dari server; token tidak disimpan di localStorage. Sesi berlaku maksimal 30 menit (belum ada refresh token), setelah itu frontend kembali ke layar masuk. Masuk Google/Apple belum didukung backend (ditandai "Segera hadir").
+- Daftar percakapan, buat percakapan, riwayat pesan, ganti judul, hapus percakapan, dan kirim pesan dengan streaming SSE (`/conversations/{id}/messages/stream`), termasuk konfirmasi penggunaan alat bila server memintanya. Mode suara memakai jalur chat yang sama; pengenalan/pembacaan suara tetap dari peramban.
+- Pencarian, grup tanggal, dan sematan (pin) di menu samping bekerja di sisi klien atas data dari API; pin tersimpan lokal, bukan di server.
+- Pricing membaca konfigurasi pembayaran server (`/payments/config`) dan membuat pembayaran (`/payments/create`): manual menampilkan instruksi transfer + nomor pesanan untuk disetujui admin, Midtrans membuka halaman pembayaran. Backend belum menyediakan cek status pembayaran/langganan dan periode tahunan, jadi aktivasi paket terlihat dari peran akun setelah pembayaran disetujui/terverifikasi.
+
+Yang masih lokal di perangkat (belum ada API-nya): Proyek, halaman Code, dan Artefak (dikumpulkan dari kode di percakapan), pilihan model/gaya jawaban (preferensi tampilan; model ditentukan server), serta preferensi tema/bahasa/notifikasi. Lampiran berkas di chat belum didukung backend.
 
 ## Fitur
 
@@ -78,6 +91,7 @@ GET  /api/v1/ready
 
 POST /api/v1/auth/register
 POST /api/v1/auth/login
+POST /api/v1/auth/logout
 GET  /api/v1/auth/me
 
 POST   /api/v1/conversations
@@ -88,6 +102,9 @@ DELETE /api/v1/conversations/{conversation_id}
 GET  /api/v1/conversations/{conversation_id}/messages
 POST /api/v1/conversations/{conversation_id}/messages
 POST /api/v1/conversations/{conversation_id}/messages/stream
+
+GET  /api/v1/payments/config
+POST /api/v1/payments/create
 ```
 
 ## Struktur Project
@@ -101,6 +118,9 @@ app/
   schemas/
   services/
   main.py
+
+web/
+  index.html   # frontend Velora AI satu berkas, disajikan di /
 
 alembic/
   versions/
