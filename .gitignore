@@ -14,16 +14,6 @@ htmlcov/
 .env.*
 !.env.example
 
-# Frontend generated files
-web/node_modules/
-web/.next/
-web/out/
-web/.turbo/
-
-# Frontend local secrets
-web/.env
-web/.env.local
-web/.env.*.local
 
 # Local-only Termux dependency workaround
 requirements-termux.txt
