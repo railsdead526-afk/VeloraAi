@@ -137,6 +137,8 @@ def stream_native_message(
                     yield f"data: {json.dumps({'type': 'token', 'content': chunk}, ensure_ascii=False)}\n\n"
 
             if confirmation_required:
+                # The client resubmits the same content with the confirmation
+                # token; nothing from this attempt is persisted yet.
                 if reservation_id is not None:
                     release_request_reservation(db, reservation_id)
                     db.commit()
@@ -156,6 +158,18 @@ def stream_native_message(
             if not model:
                 model = settings.ai_provider if settings.ai_provider != "mock" else "mock"
 
+            # Persist the user turn together with the assistant reply in one
+            # transaction: a failed stream leaves no partial history, and no
+            # write transaction is held open while tokens are streaming.
+            # build_agent_history already appended the current query, so the
+            # model history is not duplicated.
+            user_message = create_message(
+                db,
+                conversation_id=conversation_id,
+                role="user",
+                content=payload.content,
+                commit=False,
+            )
             assistant_message = create_message(db, conversation_id=conversation_id, role="assistant", content=assistant_reply, commit=False)
             record_ai_usage(
                 db,
@@ -185,7 +199,7 @@ def stream_native_message(
                 resource_id=str(conversation_id),
                 metadata={"model": model},
             )
-            yield f"data: {json.dumps({'type': 'done', 'message_id': assistant_message.id}, ensure_ascii=False)}\n\n"
+            yield f"data: {json.dumps({'type': 'done', 'message_id': assistant_message.id, 'user_message_id': user_message.id}, ensure_ascii=False)}\n\n"
         except asyncio.CancelledError:
             db.rollback()
             if reservation_id is not None:

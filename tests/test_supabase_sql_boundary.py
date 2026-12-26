@@ -37,12 +37,12 @@ def test_read_only_sql_rejects_mutating_or_multiple_statements(query):
         validate_read_only_sql(query)
 
 
-def test_supabase_sql_tools_use_separate_plan_boundaries():
+def test_supabase_sql_tools_are_admin_only():
     registry = get_registry()
     write_tool = registry.get("supabase_execute_sql")
     read_tool = registry.get("supabase_query_sql")
 
-    assert write_tool.allowed_plans == frozenset({"max", "admin"})
-    assert read_tool.allowed_plans == frozenset({"pro", "max", "admin"})
+    assert write_tool.allowed_plans == frozenset({"admin"})
+    assert read_tool.allowed_plans == frozenset({"admin"})
     assert write_tool.requires_confirmation is True
     assert read_tool.requires_confirmation is True

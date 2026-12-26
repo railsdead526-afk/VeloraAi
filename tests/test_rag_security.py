@@ -97,5 +97,8 @@ def test_foreign_documents_do_not_enable_rag(monkeypatch, db, user):
         use_rag=True,
     )
 
-    assert history == []
+    # The current user turn is appended by design (providers require the
+    # last message to be from the user); what must not happen is foreign
+    # documents enabling retrieval or injecting a RAG system context.
+    assert history == [{"role": "user", "content": "Show me the foreign document"}]
     assert retrieve_called is False

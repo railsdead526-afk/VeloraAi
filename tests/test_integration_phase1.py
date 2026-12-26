@@ -66,6 +66,15 @@ def test_ai_chat_and_streaming_flow():
         assert stream.status_code == 200
         assert "text/event-stream" in stream.headers["content-type"]
         assert '"type": "done"' in stream.text
+        assert '"type": "error"' not in stream.text
+
+    # The streamed turn must persist both the user and assistant messages.
+    history = client.get(f"/api/v1/conversations/{conversation_id}/messages", headers=headers)
+    assert history.status_code == 200
+    messages = history.json()
+    assert [message["role"] for message in messages] == ["user", "assistant", "user", "assistant"]
+    assert messages[2]["content"] == "Stream hello"
+    assert messages[3]["content"].strip()
 
     db = TestingSessionLocal()
     try:

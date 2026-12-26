@@ -10,7 +10,6 @@ tanpa perlu laptop (semua bisa dari HP). Total waktu: ± 30–60 menit.
 | [Render](https://render.com) | Backend FastAPI (Docker) | ✅ |
 | [Neon](https://neon.tech) (atau Supabase) | Database PostgreSQL | ✅ |
 | [Upstash](https://upstash.com) | Redis untuk rate-limit | ✅ |
-| [Vercel](https://vercel.com) | Frontend Next.js | ✅ |
 | [Google AI Studio](https://aistudio.google.com) | Gemini API key | ✅ |
 
 ---
@@ -62,7 +61,7 @@ Production menolak `memory://` untuk rate-limit, jadi perlu Redis bersama:
 | `PRO_PRICE_IDR` | `19900` |
 | `MAX_PRICE_IDR` | `49900` |
 | `RATE_LIMIT_STORAGE_URI` | `rediss://...` dari Upstash (Langkah 3) |
-| `CORS_ORIGINS` | URL frontend Vercel, contoh `https://veloraai.vercel.app` (isi dulu, update setelah Langkah 5) |
+| `CORS_ORIGINS` | Origin frontend; frontend baru disajikan backend yang sama di `/`, jadi isi URL backend sendiri, contoh `https://veloraai-api.onrender.com` |
 
 5. **Create Web Service** → tunggu build & deploy (migrasi Alembic jalan
    otomatis via `docker-entrypoint.sh`).
@@ -78,18 +77,16 @@ Production menolak `memory://` untuk rate-limit, jadi perlu Redis bersama:
 > boleh dilewati dulu — fitur chat tetap jalan, hanya indexing dokumen RAG
 > yang tidak diproses otomatis.
 
-## Langkah 5 — Frontend di Vercel
+## Langkah 5 — Frontend Velora AI
 
-1. Daftar di <https://vercel.com> pakai GitHub → **Add New Project** → pilih repo.
-2. **Root Directory:** `web`
-3. Environment variable:
+Tidak ada deploy frontend terpisah lagi. Frontend baru adalah satu berkas
+HTML mandiri di `web/index.html` yang disajikan backend yang sama di path
+`/`. Setelah Langkah 4 selesai, buka `https://<service>.onrender.com/` —
+halaman Velora AI langsung tampil dari service yang sama dengan API-nya
+(`/api/v1/...`).
 
-| Key | Value |
-|---|---|
-| `NEXT_PUBLIC_API_BASE_URL` | `https://<service>.onrender.com` (URL backend Langkah 4) |
-
-4. **Deploy** → dapat URL seperti `https://veloraai.vercel.app`.
-5. Kembali ke Render, update `CORS_ORIGINS` dengan URL Vercel ini → deploy ulang.
+Catatan: frontend ini saat ini masih simulasi lokal (auth, jawaban AI, dan
+pembayaran belum tersambung ke API backend).
 
 ## Langkah 6 — Buat akun admin pertama
 

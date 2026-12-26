@@ -47,9 +47,15 @@ def enforce_user_plan_quota(db: Session, user, *, additional_tokens: int = 0) ->
 
 
 def _history_with_rag_context(db: Session, *, user_id: int, history_payload: list[dict], query: str, use_rag: bool) -> list[dict]:
-    # Ensure current user turn is last — Gemini rejects ending with model
+    # Ensure current user turn is last — Gemini rejects ending with model.
+    # Callers persist the user message before building history, so it may
+    # already be the last entry; never send the same turn twice.
     query_msg = {"role": "user", "content": query.strip()} if query and query.strip() else None
-    append = lambda payload: [*payload, query_msg] if query_msg else payload
+
+    def append(payload: list[dict]) -> list[dict]:
+        if query_msg and (not payload or payload[-1] != query_msg):
+            return [*payload, query_msg]
+        return payload
     if not use_rag:
         return append(history_payload)
 
@@ -153,8 +159,11 @@ def send_message(
 
     enforce_user_plan_quota(db, current_user)
 
+    # Do not commit yet: the user turn is persisted in the same transaction
+    # as the assistant reply below, so a failed AI call rolls back cleanly
+    # and leaves no partial history.
     try:
-        user_message = create_message(db, conversation_id=conversation_id, role="user", content=payload.content)
+        user_message = create_message(db, conversation_id=conversation_id, role="user", content=payload.content, commit=False)
     except Exception:
         db.rollback()
         raise
@@ -233,8 +242,11 @@ def send_message_stream(
 
     enforce_user_plan_quota(db, current_user)
 
+    # Do not commit yet: the user turn is persisted in the same transaction
+    # as the assistant reply below, so a failed AI call rolls back cleanly
+    # and leaves no partial history.
     try:
-        user_message = create_message(db, conversation_id=conversation_id, role="user", content=payload.content)
+        user_message = create_message(db, conversation_id=conversation_id, role="user", content=payload.content, commit=False)
     except Exception:
         db.rollback()
         raise

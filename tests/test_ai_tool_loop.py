@@ -4,6 +4,7 @@ import json
 import httpx
 import pytest
 
+from app.core.plans import get_plan_policy
 from app.services import ai_tool_loop
 from app.services.ai_tool_loop import generate_ai_reply_with_tools_async
 from app.tools.base import ToolDefinition
@@ -29,9 +30,7 @@ def test_terminal_write_requires_confirmation():
 def test_terminal_is_not_available_to_free():
     registry = get_registry()
     plan = get_plan_policy("free")
-    try:
-        import asyncio
-
+    with pytest.raises(ToolExecutionError, match="not available"):
         asyncio.run(
             execute_tool(
                 registry,
@@ -41,8 +40,6 @@ def test_terminal_is_not_available_to_free():
                 confirmed=True,
             )
         )
-    except ToolExecutionError as exc:
-        assert "not available" in str(exc).lower()
 
 
 def test_tool_error_results_are_json_serializable():

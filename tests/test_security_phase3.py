@@ -96,8 +96,11 @@ def test_tool_permission_plan_and_confirmation_enforced():
     registry = get_registry()
 
     write_tool = registry.get("github_write_file")
+    # Platform tools use server-owner credentials: admin-only, even for pro/max.
     assert not write_tool.allows_plan("free")
-    assert write_tool.allows_plan("pro")
+    assert not write_tool.allows_plan("pro")
+    assert not write_tool.allows_plan("max")
+    assert write_tool.allows_plan("admin")
     assert write_tool.requires_confirmation
 
     import asyncio
@@ -107,7 +110,7 @@ def test_tool_permission_plan_and_confirmation_enforced():
                 registry,
                 name="github_write_file",
                 arguments={"repository": "org/repo", "path": "a.txt", "content": "x"},
-                plan="pro",
+                plan="admin",
                 confirmed=False,
             )
         )
