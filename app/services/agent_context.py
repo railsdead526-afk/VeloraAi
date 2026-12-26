@@ -35,8 +35,12 @@ def build_agent_history(
 ) -> list[dict]:
     history = get_messages_by_conversation(db, conversation_id)
     history_payload = [{"role": message.role, "content": message.content} for message in history]
-    # Always append current user query as last turn — Gemini (and OpenAI) require last message to be user
+    # Always append current user query as last turn — Gemini (and OpenAI) require last message to be user.
+    # Skip the append if history already ends with this exact turn so the
+    # model never receives the same user message twice.
     query_msg = {"role": "user", "content": query.strip()} if query and query.strip() else None
+    if query_msg and history_payload and history_payload[-1] == query_msg:
+        query_msg = None
     if not use_rag:
         return [*history_payload, query_msg] if query_msg else history_payload
 
