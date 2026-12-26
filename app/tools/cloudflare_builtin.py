@@ -6,8 +6,9 @@ from app.tools.cloudflare_tools import (
     cloudflare_update_dns_record,
 )
 
-READ_PLANS = frozenset({"free", "pro", "max", "admin"})
-WRITE_PLANS = frozenset({"pro", "max", "admin"})
+# Cloudflare tools use the server owner's API token, so they are admin-only
+# until per-user credential support exists.
+PLATFORM_PLANS = frozenset({"admin"})
 
 
 def register_cloudflare_tools(registry) -> None:
@@ -16,7 +17,7 @@ def register_cloudflare_tools(registry) -> None:
             name="cloudflare_list_dns_records",
             description="List DNS records for a Cloudflare zone.",
             handler=cloudflare_list_dns_records,
-            allowed_plans=READ_PLANS,
+            allowed_plans=PLATFORM_PLANS,
             parameters={
                 "type": "object",
                 "properties": {
@@ -33,7 +34,7 @@ def register_cloudflare_tools(registry) -> None:
             name="cloudflare_create_dns_record",
             description="Create a DNS record in a Cloudflare zone.",
             handler=cloudflare_create_dns_record,
-            allowed_plans=WRITE_PLANS,
+            allowed_plans=PLATFORM_PLANS,
             parameters={
                 "type": "object",
                 "properties": {
@@ -56,7 +57,7 @@ def register_cloudflare_tools(registry) -> None:
             name="cloudflare_update_dns_record",
             description="Update a DNS record in a Cloudflare zone.",
             handler=cloudflare_update_dns_record,
-            allowed_plans=WRITE_PLANS,
+            allowed_plans=PLATFORM_PLANS,
             parameters={
                 "type": "object",
                 "properties": {
@@ -79,7 +80,7 @@ def register_cloudflare_tools(registry) -> None:
             name="cloudflare_delete_dns_record",
             description="Delete a DNS record from a Cloudflare zone.",
             handler=cloudflare_delete_dns_record,
-            allowed_plans=WRITE_PLANS,
+            allowed_plans=PLATFORM_PLANS,
             parameters={
                 "type": "object",
                 "properties": {
