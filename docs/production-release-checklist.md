@@ -8,8 +8,8 @@ Release VeloraAi hanya boleh dilanjutkan setelah semua item **Required** selesai
 |---|---|---|
 | Backend tests | `pytest -q tests` | Required |
 | PostgreSQL migrations and full backend tests | CI job `postgres-migrations` | Required |
-| Frontend lint/build | `npm run lint` dan `npm run build` | Required |
-| Dependency audit | `pip-audit -r requirements.txt` dan `npm audit --omit=dev` | Required |
+| Frontend statis | CI job `frontend` memverifikasi `web/index.html` ada dan berjudul Velora AI; halaman `/` tampil setelah deploy | Required |
+| Dependency audit | `pip-audit -r requirements.txt` | Required |
 | Migration head | `alembic current` menunjukkan head | Required |
 
 ## Required deployment checks
